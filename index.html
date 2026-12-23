@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Rompecabezas del 15</title>
+<meta name="claude:search" content="Juego de rompecabezas deslizante de 4x4 con 15 fichas y un hueco. Se juega acomodando números del 1 al 15 o armando el dibujo de una casa, con contador de movimientos, tiempo y récord. Parece un juguete de plástico rojo con fichas color crema sobre fondo amarillo. También llamado juego del 15, 15 puzzle o sliding puzzle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3f,#2a1410);--ink:light-dark(#2b1208,#fff1d6);--btn:light-dark(#fff6df,#4a261d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #1f7ae0;outline-offset:2px}
+main{width:min(100% - 32px,480px,calc(100vh - 250px));min-width:min(100% - 32px,280px);margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:16px}
+h1{margin:0;font-size:32px;line-height:1.05;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gs" x2="0" y2="1"><stop stop-color="#3f8fd0"/><stop offset="1" stop-color="#d8f0f7"/></linearGradient>
+<linearGradient id="gw" x2="0" y2="1"><stop stop-color="#24476b"/><stop offset="1" stop-color="#6fa6c9"/></linearGradient>
+<symbol id="casa" viewBox="0 0 400 400">
+<path fill="url(#gs)" d="M0 0h400v400H0z"/>
+<circle cx="338" cy="58" r="34" fill="#ffe27a"/><circle cx="338" cy="58" r="25" fill="#fff6cf"/>
+<path fill="#fff" d="M22 84q4-22 26-20 10-24 36-14 22-4 24 18 18 2 16 16z"/>
+<path fill="#8fa9b8" d="M0 236 62 150l34 40 52-76 66 92 50-62 60 74 36-34 40 46v60H0z"/>
+<path fill="#5d8a4a" d="M0 262q110-46 220-18t180-12v168H0z"/>
+<path fill="#83b257" d="M0 306q120-26 400-8v102H0z"/>
+<path fill="#5b3a22" d="M44 214h14v92H44z"/><circle cx="51" cy="186" r="42" fill="#2f6136"/><circle cx="62" cy="172" r="26" fill="#4c8a45"/>
+<path fill="#7d3020" d="M268 84h30v70h-30z"/><path fill="#a84a33" d="M284 84h14v70h-14z"/><path fill="#4d1b11" d="M263 76h40v12h-40z"/>
+<path fill="#e9f3f6" d="M280 66q-14-14 2-24 14-10 2-26 26 12 12 30-10 10-4 20z"/>
+<path fill="#e0c494" d="M112 186h108v142H112z"/><path fill="#fff0cf" d="M220 186h116v142H220z"/>
+<path fill="#8c7a63" d="M112 316h224v14H112z"/>
+<path fill="#8e2b1f" d="M88 196 166 106h132l62 90z"/><path fill="#c4452f" d="M206 196l64-90h28l62 90z"/>
+<path stroke="#6d1d14" stroke-width="3" d="M110 170h112M130 148h108M150 126h106"/>
+<path fill="#4d1b11" d="M84 194h280v9H84z"/>
+<path fill="#fffaf0" d="M126 222h58v56h-58z"/><path fill="url(#gw)" d="M132 228h46v44h-46z"/><path stroke="#fffaf0" stroke-width="5" d="M155 226v48M130 250h50"/>
+<path fill="#fffaf0" d="M274 222h50v56h-50z"/><path fill="url(#gw)" d="M280 228h38v44h-38z"/><path stroke="#fffaf0" stroke-width="5" d="M299 226v48M278 250h42"/>
+<path fill="#4d1b11" d="M122 278h66v9h-66zM270 278h58v9h-58z"/>
+<path fill="#4a2a18" d="M206 330v-76q24-28 50 0v76z"/><path fill="#1f5f78" d="M212 330v-72q18-20 38 0v72z"/><circle cx="243" cy="296" r="4" fill="#ffe27a"/><path fill="#ffe9a6" d="M222 262q9-9 18 0v16h-18z"/>
+<path fill="#d9c9a8" d="M208 330h46q-2 34 44 70H142q62-32 66-70z"/><path fill="#b8a47e" d="M208 330h14q-6 40-52 70h-28q62-32 66-70z"/>
+<g fill="#fffaf0"><path d="M0 338h132v9H0zM0 364h112v9H0zM304 338h96v9h-96zM318 364h82v9h-82z"/><path d="m8 386v-52l9-10 9 10v52zM42 386v-52l9-10 9 10v52zM76 386v-52l9-10 9 10v52zM322 386v-52l9-10 9 10v52zM354 386v-52l9-10 9 10v52zM384 386v-52l9-10 9 10v52z"/></g>
+<g fill="#d6336c"><circle cx="122" cy="318" r="7"/><circle cx="142" cy="322" r="7"/><circle cx="164" cy="317" r="7"/><circle cx="286" cy="320" r="7"/><circle cx="308" cy="316" r="7"/></g>
+</symbol></defs></svg>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:flex;background:#2b1208;border-radius:14px;padding:4px}
+.seg button{border:0;background:none;color:#fff1d6;border-radius:10px;min-height:44px;padding:0 14px}
+.seg button[aria-pressed=true]{background:#fff1d6;color:#2b1208}
+.stats{display:flex;justify-content:space-between;gap:8px}.stats b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.toy{background:linear-gradient(160deg,#ee4a34,#b8241a);border-radius:30px;padding:5%;box-shadow:inset 0 3px 0 #ff9482,inset 0 -6px 0 #7e130d,0 10px 0 #6b0f0a55}
+#b{position:relative;aspect-ratio:1;background:#1d0c08;border-radius:12px;box-shadow:0 0 0 5px #7e130d;touch-action:none;user-select:none;-webkit-user-select:none;container-type:inline-size;overflow:hidden}
+#b button{position:absolute;left:0;top:0;width:25%;height:25%;padding:1px;border:0;background:none;transition:transform .11s ease-out}
+#b i{position:relative;display:grid;place-items:center;height:100%;border-radius:9%;overflow:hidden;font-style:normal;font-weight:700;font-size:12cqw;line-height:1;background:linear-gradient(160deg,#fffaf0,#ecd9b4);color:#2b1208}
+#b i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 2px 0 #fffc,inset 0 -4px 0 #0004;pointer-events:none}
+#b svg{position:absolute;inset:0;width:100%;height:100%}
+.pic i span{display:none}
+.pic.nums i span{display:block;position:absolute;left:5%;top:5%;font-size:5cqw;background:#2b1208;color:#fff;border-radius:6px;padding:3px 6px}
+.win i{animation:p .5s}@keyframes p{40%{transform:scale(.9)}}
+#m{margin:0;text-align:center;min-height:24px;font-weight:600}
+.act{display:flex;gap:10px;flex-wrap:wrap}.act button{flex:1 1 auto;min-height:50px;border:0;border-radius:14px;background:var(--btn);padding:0 14px;font-weight:600;box-shadow:0 4px 0 #0003}
+.act button:active{transform:translateY(3px);box-shadow:none}.act #mix{background:#2b1208;color:#fff1d6}
+.act button:disabled{opacity:.45;cursor:default}
+</style>
+<main>
+<div class="top"><h1>Juego del 15</h1><div class="seg"><button id="mn">Números</button><button id="mc">Casa</button></div></div>
+<div class="stats"><div><b id="mv">0</b>movimientos</div><div><b id="tm">0:00</b>tiempo</div><div><b id="rc">–</b>récord</div></div>
+<div class="toy"><div id="b"></div></div>
+<p id="m" role="status"></p>
+<div class="act"><button id="mix">Revolver</button><button id="un">Deshacer</button><button id="see">Ver números</button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),B=$('b'),K='juego15',fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+// c[posición]=ficha 0..15; la ficha 15 es el hueco
+let s={c:[],mode:'n',mv:0,t:0,on:false,done:false,nums:false,h:[],best:{}};
+const T=[...Array(16)].map((_,n)=>{const e=document.createElement('button');e.dataset.n=n;e.innerHTML='<i></i>';B.append(e);return e});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+const face=()=>{T.forEach((e,n)=>{e.firstChild.innerHTML=(s.mode=='c'?`<svg viewBox="${n%4*100} ${(n>>2)*100} 100 100"><use href="#casa" width="400" height="400"/></svg>`:'')+`<span>${n+1}</span>`})};
+function draw(){
+  s.c.forEach((n,p)=>{const e=T[n];e.style.transform=`translate(${p%4*100}%,${(p>>2)*100}%)`;e.setAttribute('aria-label',`Ficha ${n+1}, fila ${(p>>2)+1}, columna ${p%4+1}`)});
+  T[15].style.visibility=s.done&&s.mode=='c'?'visible':'hidden';
+  B.className=(s.mode=='c'?'pic ':'')+(s.nums?'nums ':'')+(s.done?'win':'');
+  $('mn').setAttribute('aria-pressed',s.mode=='n');$('mc').setAttribute('aria-pressed',s.mode=='c');
+  $('mv').textContent=s.mv;$('tm').textContent=fmt(s.t);const r=s.best[s.mode];$('rc').textContent=r?r+' mov.':'–';
+  $('un').disabled=!s.h.length||s.done;$('see').hidden=s.mode=='n';$('see').textContent=s.nums?'Quitar números':'Ver números';
+  $('m').textContent=s.done?`¡Lo armaste en ${s.mv} movimientos y ${fmt(s.t)}!`:s.mv?'':'Toca una ficha de la fila o columna del hueco.';
+}
+// desliza todas las fichas entre p y el hueco
+function slide(p){
+  const g=s.c.indexOf(15);if(p==g)return 0;
+  const d=p%4==g%4?(p>g?4:-4):(p>>2)==(g>>2)?(p>g?1:-1):0;if(!d)return 0;
+  let k=0;for(let q=g;q!=p;q+=d){s.c[q]=s.c[q+d];k++}s.c[p]=15;return k;
+}
+function play(p){
+  if(s.done||p<0||p>15)return;const g=s.c.indexOf(15),k=slide(p);if(!k)return;
+  s.h.push(g);s.mv+=k;s.on=true;
+  if(s.c.every((n,i)=>n==i)){s.done=true;s.on=false;if(!s.best[s.mode]||s.mv<s.best[s.mode])s.best[s.mode]=s.mv}
+  draw();save();
+}
+function mix(){
+  s.c=[...Array(16).keys()];let last=-1;
+  for(let i=0;i<400;i++){const g=s.c.indexOf(15),o=[g%4&&g-1,g%4<3&&g+1,g>3&&g-4,g<12&&g+4].map((v,j)=>[g%4>0,g%4<3,g>3,g<12][j]?v:-1).filter(v=>v>=0&&v!=last);last=g;slide(o[Math.random()*o.length|0])}
+  slide((s.c.indexOf(15)>>2)*4+3);slide(15);
+  Object.assign(s,{mv:0,t:0,on:false,done:false,h:[]});
+  if(s.c.every((n,i)=>n==i))return mix();
+  draw();save();
+}
+const mode=m=>{if(m==s.mode)return;s.mode=m;face();mix()};
+const hit=e=>{const t=e.target.closest('#b button');if(t)play(s.c.indexOf(+t.dataset.n))};
+B.addEventListener('pointerdown',e=>{if(e.button==0)hit(e)});
+B.addEventListener('click',e=>{if(e.detail==0)hit(e)});
+addEventListener('keydown',e=>{const g=s.c.indexOf(15),k=e.key;const p=k=='ArrowUp'&&g<12?g+4:k=='ArrowDown'&&g>3?g-4:k=='ArrowLeft'&&g%4<3?g+1:k=='ArrowRight'&&g%4?g-1:-1;if(k.startsWith('Arrow'))e.preventDefault();if(p>=0)play(p)});
+$('mix').onclick=mix;$('mn').onclick=()=>mode('n');$('mc').onclick=()=>mode('c');
+$('see').onclick=()=>{s.nums=!s.nums;draw();save()};
+$('un').onclick=()=>{if(!s.h.length||s.done)return;s.mv-=slide(s.h.pop());draw();save()};
+setInterval(()=>{if(s.on&&!document.hidden){s.t++;$('tm').textContent=fmt(s.t);save()}},1000);
+const start=d=>{
+  let o=d&&d.c?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(K))}catch{}
+  if(o&&Array.isArray(o.c)&&o.c.length==16){Object.assign(s,o);face();draw()}else{face();mix()}
+};
+const h=window.claude?.hot;h?.snapshot?.(()=>s);
+h?.ready?h.ready(start):start(h?.data??{});
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
